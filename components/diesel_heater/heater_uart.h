@@ -50,7 +50,7 @@ class HeaterUart : public PollingComponent, public uart::UARTDevice {
 
  protected:
   enum class PendingCommand : uint8_t { NONE, ON, OFF };
-  enum class DutyPulseState : uint8_t { IDLE, HIGH, LOW };
+  enum class DutyPulseState : uint8_t { IDLE, PULSE_HIGH, PULSE_LOW };
 
   void send_pending_command_();
   void start_duty_burst_();
@@ -115,4 +115,5 @@ class HeaterUart : public PollingComponent, public uart::UARTDevice {
 };
 
 }  // namespace heater_uart
+
 }  // namespace esphome
