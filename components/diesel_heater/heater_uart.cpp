@@ -199,7 +199,7 @@ void HeaterUart::start_duty_burst_() {
   duty_pulses_remaining_ = static_cast<uint8_t>(difference > 0 ? difference : -difference);
   duty_correction_rounds_++;
   duty_waiting_for_feedback_ = false;
-  duty_pulse_state_ = DutyPulseState::HIGH;
+  duty_pulse_state_ = DutyPulseState::PULSE_HIGH;
   duty_pulse_phase_ms_ = millis();
   duty_stable_candidate_ = -1;
   duty_stable_count_ = 0;
@@ -221,12 +221,12 @@ void HeaterUart::service_duty_pulse_() {
     return;
 
   duty_pulse_phase_ms_ = now;
-  if (duty_pulse_state_ == DutyPulseState::HIGH) {
+  if (duty_pulse_state_ == DutyPulseState::PULSE_HIGH) {
     if (duty_direction_up_)
       up_switch_->turn_off();
     else
       down_switch_->turn_off();
-    duty_pulse_state_ = DutyPulseState::LOW;
+    duty_pulse_state_ = DutyPulseState::PULSE_LOW;
     return;
   }
 
@@ -239,7 +239,7 @@ void HeaterUart::service_duty_pulse_() {
     return;
   }
 
-  duty_pulse_state_ = DutyPulseState::HIGH;
+  duty_pulse_state_ = DutyPulseState::PULSE_HIGH;
   if (duty_direction_up_)
     up_switch_->turn_on();
   else
